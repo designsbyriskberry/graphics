@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "animejs": "^4.2.2"
+  },
+  "devDependencies": {
+    "netlify-cli": "^23.11.0"
+  }
+}

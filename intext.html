@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiskBerry Designs - Creative Canva Designs for Everyone</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for Service Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for modern typography and scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, rgba(7,185,206,0.12), transparent 40%),
+                        radial-gradient(circle at 90% 10%, rgba(125,42,231,0.12), transparent 45%),
+                        #f5f7fb;
+            position: relative;
+            min-height: 100vh;
+        }
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(7,185,206,0.18), transparent 60%);
+            filter: blur(40px);
+            z-index: -1;
+            opacity: 0.7;
+        }
+        body::after {
+            right: -120px;
+            top: 20%;
+            background: radial-gradient(circle, rgba(125,42,231,0.22), transparent 65%);
+        }
+        body::before {
+            left: -160px;
+            bottom: 5%;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(57, 105, 231, 0.08);
+            box-shadow: 0 25px 80px -40px rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(14px);
+        }
+
+        .accent-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 120px 120px;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .gradient-border {
+            position: relative;
+            border-radius: 1.75rem;
+            padding: 1px;
+            background: linear-gradient(120deg, #07B9CE, #3969E7, #7D2AE7);
+        }
+        .gradient-border > div {
+            border-radius: inherit;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-radius: 999px;
+            padding: 0.4rem 1rem;
+            background: rgba(7,185,206,0.12);
+            border: 1px solid rgba(7,185,206,0.32);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .floating-shape {
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem;
+            background: linear-gradient(135deg, rgba(7,185,206,0.2), rgba(125,42,231,0.15));
+            filter: blur(30px);
+            opacity: 0.8;
+            z-index: -1;
+        }
+
+        .stat-card {
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            background: white;
+            box-shadow: 0 18px 40px -32px rgba(15, 23, 42, 0.8);
+        }
+
+        .testimonial-card {
+            border-radius: 1.25rem;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: linear-gradient(140deg, rgba(255,255,255,0.88), rgba(246,248,255,0.85));
+            box-shadow: inset 0 1px rgba(255,255,255,0.6);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .testimonial-card.active {
+            transform: translateY(-8px);
+            box-shadow: 0 35px 60px -45px rgba(15, 23, 42, 0.8);
+            border-color: rgba(57, 105, 231, 0.45);
+        }
+
+        .faq-item {
+            border-radius: 1.25rem;
+            border: 1px solid rgba(148,163,184,0.25);
+            background: white;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+        .faq-item.open {
+            border-color: rgba(57,105,231,0.5);
+            box-shadow: 0 25px 60px -45px rgba(15, 23, 42, 0.8);
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Custom scroll-reveal utility class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ensure smooth hover effects on portfolio items */
+        .portfolio-item {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Mobile Menu Styling for slide effect */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateY(-100%);
+        }
+        #mobile-menu.open {
+            transform: translateY(0);
+        }
+        /* Custom colors configured via Tailwind script block */
+
+        /* ---------- Mobile typography & layout adjustments ---------- */
+        /* These rules override Tailwind utilities on small screens to
+           provide better readability and spacing for mobile devices. */
+        @media (max-width: 640px) {
+            /* Slightly smaller base font for denser, readable layout */
+            html { font-size: 14px; }
+
+            /* Use a compact, system-friendly font stack on small devices */
+            body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Inter", sans-serif; }
+
+            /* Hero adjustments: smaller heading, tighter spacing */
+            #hero { padding-top: 4.5rem; padding-bottom: 2.5rem; }
+            #hero h1 { font-size: 2rem !important; line-height: 1.12 !important; }
+            #hero p { font-size: 1rem !important; }
+
+            /* Reduce CTA button padding and font size for better fit */
+            #hero a.inline-block, #hero .primary-cta { padding: 0.55rem 0.95rem !important; font-size: 0.95rem !important; }
+
+            /* Navigation and mobile menu larger and tappable */
+            nav a, .mobile-nav-link { font-size: 1rem !important; padding: 0.6rem 0.75rem !important; }
+
+            /* Portfolio tile label size */
+            .portfolio-item p { font-size: 0.85rem !important; }
+
+            /* Carousel: ensure important content is centered and covers area */
+            .carousel-slide { object-position: center !important; }
+
+            /* Slightly rounded cards feel better on mobile */
+            .rounded-xl { border-radius: 0.75rem !important; }
+
+            /* Tweak form/control sizes for mobile ease-of-use */
+            input, textarea, button { font-size: 0.95rem !important; }
+        }
+    </style>
+    <script>
+        // Tailwind Configuration for custom colors and font
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rb-cyan': '#07B9CE', // Light Blue
+                        'rb-blue': '#3969E7', // Blue
+                        'rb-purple': '#7D2AE7', // Purple
+                        'rb-gray': '#f9fafb', // Very light background
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-gray-800 relative overflow-x-hidden">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Name - UPDATED TO USE UPLOADED IMAGE -->
+            <a href="assets/logo.png" class="flex items-center space-x-2 text-2xl font-extrabold tracking-tight text-rb-blue">
+                <img src="assets/logo.png" alt="RiskBerry Designs Logo" class="h-8 w-8 rounded-full object-cover">
+                <span>RiskBerry Designs</span>
+            </a>
+
+            <!-- Desktop Navigation Links (Added links here) -->
+            <nav class="hidden lg:flex space-x-6">
+                <a href="#about" class="text-gray-600 hover:text-rb-blue font-medium transition duration-150">About</a>
+                <a href="#services" class="text-gray-600 hover:text-rb-blue font-medium transition duration-150">Services</a>
+                <a href="portfolio.html" class="text-gray-600 hover:text-rb-blue font-medium transition duration-150">Portfolio</a>
+                <a href="#offer" class="text-rb-purple hover:text-rb-cyan font-bold transition duration-150">Mega Offer</a>
+                <a href="#contact" class="text-gray-600 hover:text-rb-blue font-medium transition duration-150">Contact</a>
+                    <a href="intext.html" class="text-gray-600 hover:text-rb-blue font-medium transition duration-150">Home</a>
+            </nav>
+
+            <!-- Navigation Buttons (Desktop Only, added gradient) -->
+            <div class="hidden md:flex space-x-4">
+                <a href="#offer" class="px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-rb-purple to-rb-blue rounded-lg shadow-xl shadow-rb-purple/30 hover:shadow-2xl hover:brightness-105 transition duration-300">
+                    Join Mega Offer
+                </a>
+                <a href="#contact" class="px-5 py-2 text-sm font-semibold text-rb-blue border-2 border-rb-blue rounded-lg hover:bg-rb-blue hover:text-white transition duration-300">
+                    Contact Now
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-button" class="lg:hidden text-rb-blue p-2 rounded-full hover:bg-gray-100 transition duration-150">
+                <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x hidden"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="accent-grid hidden sm:block"></div>
+
+    <!-- Mobile Menu Overlay (New component for mobile nav) -->
+    <div id="mobile-menu" class="fixed top-[68px] left-0 w-full h-auto bg-white shadow-lg z-40 lg:hidden py-4 overflow-hidden">
+        <nav class="flex flex-col space-y-3 px-4">
+            <a href="intext.html" class="text-gray-800 hover:bg-rb-gray p-2 rounded-lg font-medium transition duration-150 mobile-nav-link">Home</a>
+            <a href="#about" class="text-gray-800 hover:bg-rb-gray p-2 rounded-lg font-medium transition duration-150 mobile-nav-link">About</a>
+            <a href="#services" class="text-gray-800 hover:bg-rb-gray p-2 rounded-lg font-medium transition duration-150 mobile-nav-link">Services</a>
+            <a href="portfolio.html" class="text-gray-800 hover:bg-rb-gray p-2 rounded-lg font-medium transition duration-150 mobile-nav-link">Portfolio</a>
+            <a href="#offer" class="text-rb-purple hover:bg-rb-gray p-2 rounded-lg font-bold transition duration-150 mobile-nav-link">Mega Offer</a>
+            <a href="#contact" class="text-gray-800 hover:bg-rb-gray p-2 rounded-lg font-medium transition duration-150 mobile-nav-link">Contact</a>
+        </nav>
+        <div class="flex flex-col space-y-3 p-4 border-t mt-3">
+             <a href="#offer" class="w-full text-center px-5 py-2 font-semibold text-white bg-gradient-to-r from-rb-purple to-rb-blue rounded-lg shadow-xl shadow-rb-purple/30 hover:shadow-2xl transition duration-300">
+                Join Mega Offer
+            </a>
+            <a href="#contact" class="w-full text-center px-5 py-2 font-semibold text-rb-blue border-2 border-rb-blue rounded-lg hover:bg-rb-blue hover:text-white transition duration-300">
+                Contact Now
+            </a>
+        </div>
+    </div>
+
+
+    <main class="max-w-6xl mx-auto">
+
+        <!-- 1. Hero Section (Header Content) -->
+        <section id="hero" class="pt-24 pb-24 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="gradient-border max-w-6xl mx-auto rounded-[30px]">
+                <div class="glass-panel relative overflow-hidden rounded-[30px] px-6 sm:px-10 py-12 md:py-16">
+                    <div class="floating-shape"></div>
+                    <div class="grid md:grid-cols-2 gap-12 items-center relative">
+                        <div class="space-y-8 text-center md:text-left">
+                            <span class="badge-pill mx-auto md:mx-0">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-rb-cyan"></i>
+                                Premium Canva Studio
+                            </span>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight">
+                                Designs that feel <span class="text-transparent bg-clip-text bg-gradient-to-r from-rb-cyan via-rb-blue to-rb-purple">alive</span> and drive results.
+                            </h1>
+                            <p class="text-lg sm:text-xl text-gray-600 max-w-xl mx-auto md:mx-0">
+                                RiskBerry crafts immersive visuals, social campaigns, and event identities that look stunning on every screen and speak to your audience instantly.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                                <a href="#offer" class="primary-cta inline-flex justify-center items-center px-8 py-3 text-lg font-semibold text-white bg-gradient-to-r from-rb-purple to-rb-blue rounded-full shadow-2xl hover:shadow-[0_30px_60px_-35px_rgba(125,42,231,0.75)] transition-transform hover:scale-[1.02]">
+                                    Join Mega Offer
+                                </a>
+                                <a href="portfolio.html" class="inline-flex items-center justify-center px-8 py-3 text-lg font-semibold text-rb-blue border-2 border-rb-blue rounded-full hover:bg-rb-blue hover:text-white transition">
+                                    <i data-lucide="play" class="w-5 h-5 mr-2"></i>
+                                    View Portfolio
+                                </a>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
+                                <div class="stat-card text-left">
+                                    <p class="text-3xl font-bold text-gray-900">480+</p>
+                                    <p class="text-sm uppercase tracking-wide text-gray-500">Projects Delivered</p>
+                                </div>
+                                <div class="stat-card text-left">
+                                    <p class="text-3xl font-bold text-gray-900">5.0</p>
+                                    <p class="text-sm uppercase tracking-wide text-gray-500">Client Rating</p>
+                                </div>
+                                <div class="stat-card text-left">
+                                    <p class="text-3xl font-bold text-gray-900">16+</p>
+                                    <p class="text-sm uppercase tracking-wide text-gray-500">Industries Served</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -top-6 -right-6 w-24 h-24 bg-gradient-to-br from-rb-cyan/40 to-rb-purple/60 blur-3xl rounded-full"></div>
+                            <div class="relative rounded-[28px] bg-gray-900/90 border border-white/10 p-4 shadow-[0_35px_80px_-40px_rgba(15,23,42,0.9)]">
+                                <p class="flex items-center text-sm uppercase tracking-[0.2em] text-white/60 mb-4">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse"></span>
+                                    Live Showcase
+                                </p>
+                                <div class="rounded-2xl overflow-hidden shadow-2xl">
+                                    <!-- Mockup slideshow (uses local assets/mockup images) -->
+                                    <div id="mockup-carousel" class="relative w-full h-64 sm:h-80 md:h-[420px] bg-gray-100">
+                                        <!-- Slides -->
+                                        <video class="carousel-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" autoplay loop muted playsinline preload="auto">
+                                            <source src="assets/mockup/Untitled design.mp4" type="video/mp4">
+                                        </video>
+
+                                        <img class="carousel-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" src="assets/mockup/1.jpg" alt="Mockup 1">
+                                        <img class="carousel-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" src="assets/mockup/2.jpg" alt="Mockup 2">
+                                        <img class="carousel-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" src="assets/mockup/3.jpg" alt="Mockup 3">
+                                        <img class="carousel-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" src="assets/mockup/4.jpg" alt="Mockup 4">
+                                        <img class="carousel-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" src="assets/mockup/5.jpg" alt="Mockup 5">
+                                        <img class="carousel-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" src="assets/mockup/Burgundy and Pink Elegant Wedding Invitation.png" alt="Mockup 6">
+                                        <img class="carousel-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" src="assets/mockup/Dark Blue And Purple Modern Gradient Product Strategy Brainstorm.png" alt="Mockup 7">
+
+                                        <!-- Prev/Next controls -->
+                                        <button id="carousel-prev" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 rounded-full p-2 shadow-lg">
+                                            ‹
+                                        </button>
+                                        <button id="carousel-next" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 rounded-full p-2 shadow-lg">
+                                            ›
+                                        </button>
+
+                                        <!-- Dots -->
+                                        <div id="carousel-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+                                    </div>
+                                </div>
+                                <div class="mt-6 flex items-center justify-between text-white/80 text-sm">
+                                    <div>
+                                        <p class="font-semibold">Realtime Preview</p>
+                                        <p class="text-white/50">Swipe to explore the latest drops</p>
+                                    </div>
+                                    <div class="flex -space-x-2">
+                                        <img src="assets/logo/Logo & Brand Identity/3.svg" alt="" class="w-10 h-10 rounded-full border border-white/20 object-cover">
+                                        <img src="assets/mockup/2.jpg" alt="" class="w-10 h-10 rounded-full border border-white/20 object-cover">
+                                        <img src="assets/mockup/4.jpg" alt="" class="w-10 h-10 rounded-full border border-white/20 object-cover">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 flex flex-wrap items-center justify-center md:justify-between gap-6 text-xs text-gray-500 uppercase tracking-[0.3em]">
+                        <div class="h-px w-full md:w-32 bg-gradient-to-r from-transparent via-gray-200 to-transparent md:order-none order-3"></div>
+                        <p>Trusted by course creators • startups • educators</p>
+                        <div class="h-px w-full md:w-32 bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        
+
+        <!-- 1.5 Trusted badges -->
+        <section id="trust" class="py-12 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="glass-panel rounded-3xl px-6 py-8 sm:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div>
+                    <p class="text-sm uppercase tracking-[0.4em] text-gray-500 mb-2">Partnered With</p>
+                    <h3 class="text-2xl font-semibold text-gray-900">Creators, educators & lifestyle brands worldwide</h3>
+                </div>
+                <div class="flex flex-wrap gap-3 text-sm font-semibold text-gray-600">
+                    <span class="px-4 py-2 rounded-full border border-gray-200 bg-white/70">BrandFlow Labs</span>
+                    <span class="px-4 py-2 rounded-full border border-gray-200 bg-white/70">EduSpark</span>
+                    <span class="px-4 py-2 rounded-full border border-gray-200 bg-white/70">Natura Events</span>
+                    <span class="px-4 py-2 rounded-full border border-gray-200 bg-white/70">ShopShift</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Section - Updated for TTS -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <h2 class="text-4xl font-bold text-center mb-12">Meet the Designer</h2>
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-xl border border-gray-100 flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-8">
+                <!-- Designer Photo Placeholder -->
+                <div class="flex-shrink-0">
+                    <img src="assets/riskan.png"
+                         alt="Mohamed Riskan Photo Placeholder"
+                         class="w-24 h-24 rounded-full object-cover border-4 border-rb-cyan"
+                         onerror="this.onerror=null; this.src='https://placehold.co/120x120/07B9CE/ffffff?text=Designer';" />
+                </div>
+                <!-- Bio Text and TTS Button -->
+                <div class="text-center md:text-left flex-grow">
+                    <p class="text-2xl font-semibold text-rb-blue mb-2">Mohamed Riskan</p>
+                    <p id="designer-bio-text" class="text-gray-700 leading-relaxed text-lg mb-4">
+                        I’m a dedicated <span class="font-medium text-rb-cyan">Canva Pro Designer</span> based in Sri Lanka. I specialize in creating professional posters, captivating invitations, engaging social media graphics, and polished presentations, all meticulously tailored to meet your unique branding needs.
+                    </p>
+                    <button id="listen-bio-btn" class="inline-flex items-center text-sm px-4 py-2 bg-rb-cyan text-white font-medium rounded-full hover:bg-opacity-90 transition duration-300">
+                        <i data-lucide="volume-2" class="w-4 h-4 mr-2"></i> Listen to Bio ✨
+                    </button>
+                    <audio id="bio-audio" controls class="hidden w-full mt-3"></audio>
+                    <p id="tts-loading-message" class="text-sm text-gray-500 mt-2 hidden">Generating audio...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services Section - Updated with Design Brief Generator -->
+        <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 bg-rb-gray reveal">
+            <h2 class="text-4xl font-bold text-center mb-16">Design Services that Deliver Impact</h2>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Service Item 1: Logo Design -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-rb-blue transition hover:shadow-2xl">
+                    <i data-lucide="gem" class="w-8 h-8 text-rb-blue mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Logo Design</h3>
+                    <p class="text-gray-600">Crafting unique and memorable visual identities for your brand.</p>
+                </div>
+
+                <!-- Service Item 2: Social Media Graphics -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-rb-cyan transition hover:shadow-2xl">
+                    <i data-lucide="instagram" class="w-8 h-8 text-rb-cyan mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Social Media Graphics</h3>
+                    <p class="text-gray-600">Engaging content for Instagram, Facebook, LinkedIn, and more.</p>
+                </div>
+
+                <!-- Service Item 3: Posters & Ads -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-rb-purple transition hover:shadow-2xl">
+                    <i data-lucide="megaphone" class="w-8 h-8 text-rb-purple mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Posters & Ads</h3>
+                    <p class="text-gray-600">High-impact promotional materials to drive your campaigns.</p>
+                </div>
+
+                <!-- Service Item 4: Invitations -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-rb-purple transition hover:shadow-2xl">
+                    <i data-lucide="gift" class="w-8 h-8 text-rb-purple mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Invitations</h3>
+                    <p class="text-gray-600">Beautiful, customized invitations for any event or occasion.</p>
+                </div>
+
+                <!-- Service Item 5: Presentations -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-rb-blue transition hover:shadow-2xl">
+                    <i data-lucide="layout-dashboard" class="w-8 h-8 text-rb-blue mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Presentations</h3>
+                    <p class="text-gray-600">Sleek, professional presentation decks that tell your story.</p>
+                </div>
+
+                <!-- Service Item 6: Typing & Document Design -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-rb-cyan transition hover:shadow-2xl">
+                    <i data-lucide="file-text" class="w-8 h-8 text-rb-cyan mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Typing & Document Design</h3>
+                    <p class="text-gray-600">Structuring and formatting official documents and reports.</p>
+                </div>
+            </div>
+
+
+
+
+            <!-- View Sample Designs Button (Added gradient) -->
+            <div class="text-center mt-12">
+                <a href="portfolio.html" class="inline-flex items-center px-8 py-3 text-white bg-gradient-to-r from-rb-cyan to-rb-blue rounded-xl font-semibold shadow-lg shadow-rb-blue/50 hover:bg-opacity-90 transform hover:scale-[1.03] transition duration-300">
+                    <i data-lucide="image" class="w-5 h-5 mr-2"></i>
+                    View Sample Designs
+                </a>
+            </div>
+        </section>
+
+        <!-- 3.5 Process Section -->
+        <section id="process" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-16">
+                <span class="badge-pill">Project Blueprint</span>
+                <h2 class="mt-4 text-4xl font-bold">A seamless, collaborative workflow</h2>
+                <p class="text-gray-600 mt-3 max-w-2xl mx-auto">From discovery to delivery, every step is designed to keep you informed and excited about how your visuals evolve.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <i data-lucide="message-circle" class="w-8 h-8 text-rb-cyan"></i>
+                        <span class="text-xs tracking-[0.4em] text-gray-400">Step 01</span>
+                    </div>
+                    <h3 class="text-xl font-semibold">Design Discovery</h3>
+                    <p class="text-gray-600 text-sm">A collaborative call & questionnaire to understand your brand story and goal.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <i data-lucide="pen-square" class="w-8 h-8 text-rb-blue"></i>
+                        <span class="text-xs tracking-[0.4em] text-gray-400">Step 02</span>
+                    </div>
+                    <h3 class="text-xl font-semibold">Moodboard & Sketches</h3>
+                    <p class="text-gray-600 text-sm">Receive curated visual directions so we can lock the vibe before production.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <i data-lucide="layers" class="w-8 h-8 text-rb-purple"></i>
+                        <span class="text-xs tracking-[0.4em] text-gray-400">Step 03</span>
+                    </div>
+                    <h3 class="text-xl font-semibold">Iterative Design</h3>
+                    <p class="text-gray-600 text-sm">High-fidelity Canva designs with guided review rounds and video walkthroughs.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <i data-lucide="send" class="w-8 h-8 text-rb-cyan"></i>
+                        <span class="text-xs tracking-[0.4em] text-gray-400">Step 04</span>
+                    </div>
+                    <h3 class="text-xl font-semibold">Launch-Ready Files</h3>
+                    <p class="text-gray-600 text-sm">Editable Canva links, optimized exports, and rollout strategy tips.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Mega Offer Section (Added gradient to the background) -->
+        <section id="offer" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-5xl mx-auto bg-gradient-to-br from-rb-purple to-rb-blue text-white p-10 rounded-2xl shadow-[0_40px_80px_-35px_rgba(15,23,42,0.8)] flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
+                <div class="md:w-2/3 text-center md:text-left">
+                    <h2 class="text-4xl font-extrabold mb-3">🎁 100 Free Custom Designs Giveaway!</h2>
+                    <p class="text-lg leading-relaxed mb-6">
+                        We’re selecting <span class="font-bold text-rb-cyan">100 lucky winners</span> for FREE Canva design services—including posters, ads, invitations, and more. To enter, share our offer and register using the link below!
+                    </p>
+                    <a id="join-now-button" href="https://docs.google.com/forms/d/e/1FAIpQLSfv-XkIF83Yd5Un8mg-Nx-mY43w_IOq4vsmDbQ8V6I1cd4YcA/viewform?usp=dialog" target="_blank" class="inline-flex items-center px-8 py-3 text-rb-purple bg-white rounded-lg font-bold text-lg shadow-xl hover:bg-gray-100 transition duration-300">
+                        <i data-lucide="rocket" class="w-5 h-5 mr-2"></i>
+                        Join Now
+                    </a>
+                </div>
+                <div class="md:w-1/4 flex-shrink-0 text-center">
+                    <!-- QR Code Placeholder -->
+                    <div class="w-32 h-32 bg-white p-1 rounded-lg inline-block shadow-lg">
+                        <img id="qr-code-image" src="assets/maga offer form qr.png" alt="QR Code to Registration Form" class="w-full h-full object-cover" />
+                    </div>
+                    <p class="text-sm mt-2 font-medium text-white">Scan to Register</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Portfolio Section -->
+        <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8 reveal bg-rb-gray">
+            <h2 class="text-4xl font-bold text-center mb-12">Recent Design Portfolio</h2>
+
+            <!-- Portfolio Grid (6 items) -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Sample 1: Logo -->
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/3.svg" alt="Sample Logo Design" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity</p>
+                </div>
+                <!-- Sample 2: Poster -->
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/mockup/1.jpg" alt="Sample Event Poster" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">High-Impact Poster</p>
+                </div>
+                <!-- Sample 3: Social Graphic -->
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/mockup/2.jpg" alt="Sample Social Media Graphic" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Media Ad</p>
+                </div>
+                <!-- Sample 4: Invitation -->
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Event Invitation/2.svg" alt="Sample Invitation Card" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Elegant Invitation</p>
+                </div>
+                <!-- Sample 5: Presentation Slide -->
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/1.svg" alt="Sample Presentation Slide" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation Layout</p>
+                </div>
+                <!-- Sample 6: Infographic -->
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/1.svg" alt="Sample Data Infographic" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Data Infographic</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5.5 Testimonials -->
+        <section id="testimonials" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="badge-pill">Client Love</span>
+                <h2 class="text-4xl font-bold mt-4">“Working with RiskBerry feels like an in-house creative lab.”</h2>
+                <p class="text-gray-600 mt-3">Startups, educators, and event brands trust us with their flagship launches and recurring campaigns.</p>
+            </div>
+            <div class="max-w-5xl mx-auto">
+                <div id="testimonial-track" class="grid gap-8">
+                    <article class="testimonial-card p-8 active" data-testimonial>
+                        <div class="flex items-center gap-4 mb-6">
+                            <img src="assets/mockup/1.jpg" alt="Client avatar" class="w-14 h-14 rounded-full object-cover">
+                            <div>
+                                <p class="font-semibold text-lg text-gray-900">Aadhya Perera</p>
+                                <p class="text-sm uppercase tracking-[0.3em] text-gray-500">Event Curator</p>
+                            </div>
+                            <span class="ml-auto text-sm font-semibold text-rb-blue">Campaign Launch</span>
+                        </div>
+                        <p class="text-xl text-gray-700 leading-relaxed">“Every poster and invitation was crafted with purpose. RiskBerry translated our chaotic vision into a cohesive experience in just a week.”</p>
+                    </article>
+                    <article class="testimonial-card p-8" data-testimonial>
+                        <div class="flex items-center gap-4 mb-6">
+                            <img src="assets/mockup/3.jpg" alt="Client avatar" class="w-14 h-14 rounded-full object-cover">
+                            <div>
+                                <p class="font-semibold text-lg text-gray-900">Devon Silva</p>
+                                <p class="text-sm uppercase tracking-[0.3em] text-gray-500">Startup Founder</p>
+                            </div>
+                            <span class="ml-auto text-sm font-semibold text-rb-blue">Brand Kit</span>
+                        </div>
+                        <p class="text-xl text-gray-700 leading-relaxed">“From logo to investor deck, everything felt premium. The Canva templates let us update content in minutes.”</p>
+                    </article>
+                    <article class="testimonial-card p-8" data-testimonial>
+                        <div class="flex items-center gap-4 mb-6">
+                            <img src="assets/mockup/4.jpg" alt="Client avatar" class="w-14 h-14 rounded-full object-cover">
+                            <div>
+                                <p class="font-semibold text-lg text-gray-900">Sofia Jay</p>
+                                <p class="text-sm uppercase tracking-[0.3em] text-gray-500">Course Creator</p>
+                            </div>
+                            <span class="ml-auto text-sm font-semibold text-rb-blue">Launch Funnel</span>
+                        </div>
+                        <p class="text-xl text-gray-700 leading-relaxed">“Our entire course launch visuals—from reels to email covers—looked unified. Engagement doubled in two weeks.”</p>
+                    </article>
+                </div>
+                <div class="flex justify-center gap-3 mt-8">
+                    <button class="w-3 h-3 rounded-full bg-gray-300" data-testimonial-dot aria-label="Show testimonial 1"></button>
+                    <button class="w-3 h-3 rounded-full bg-gray-300 opacity-60" data-testimonial-dot aria-label="Show testimonial 2"></button>
+                    <button class="w-3 h-3 rounded-full bg-gray-300 opacity-60" data-testimonial-dot aria-label="Show testimonial 3"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5.8 FAQ Section -->
+        <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 reveal bg-rb-gray">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="badge-pill">FAQ</span>
+                <h2 class="text-4xl font-bold mt-4">Answers before you hop on a call</h2>
+                <p class="text-gray-600 mt-3">Still curious? These are the questions we get most often when brands start with RiskBerry.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="faq-item open" data-faq>
+                    <button class="w-full flex items-center justify-between px-6 py-5 font-semibold text-left text-gray-900" data-faq-toggle aria-expanded="true">
+                        What does a typical project timeline look like?
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-gray-500"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 text-gray-600">
+                        Smaller deliverables ship within 72 hours. Brand kits and event suites take 10–14 business days including revisions. You’ll get a timeline card after onboarding.
+                    </div>
+                </div>
+                <div class="faq-item" data-faq>
+                    <button class="w-full flex items-center justify-between px-6 py-5 font-semibold text-left text-gray-900" data-faq-toggle aria-expanded="false">
+                        Can I edit the designs later inside Canva?
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-gray-500"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-gray-600">
+                        Absolutely. Every delivery includes editable Canva links plus guidance on duplicating, resizing, and exporting for your platforms.
+                    </div>
+                </div>
+                <div class="faq-item" data-faq>
+                    <button class="w-full flex items-center justify-between px-6 py-5 font-semibold text-left text-gray-900" data-faq-toggle aria-expanded="false">
+                        Do you collaborate on strategy or only visuals?
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-gray-500"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-gray-600">
+                        We help define campaign angles, hooks, and messaging pillars before design so that every asset carries the same story.
+                    </div>
+                </div>
+                <div class="faq-item" data-faq>
+                    <button class="w-full flex items-center justify-between px-6 py-5 font-semibold text-left text-gray-900" data-faq-toggle aria-expanded="false">
+                        What file formats do I receive?
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-gray-500"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-gray-600">
+                        Editable Canva links plus exports in PNG, JPG, MP4 (for animated posts), and PDF for print. Need something custom? Just mention it.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact Section -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 reveal">
+            <h2 class="text-4xl font-bold text-center mb-12">Get In Touch</h2>
+
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Contact Details -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold text-rb-blue mb-4">Contact Information</h3>
+
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="message-square" class="w-6 h-6 text-rb-cyan"></i>
+                        <div>
+                            <p class="font-medium">WhatsApp</p>
+                            <a href="https://wa.me/94751151218" target="_blank" class="text-gray-600 hover:text-rb-blue transition">+94 75 115 1218</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="mail" class="w-6 h-6 text-rb-cyan"></i>
+                        <div>
+                            <p class="font-medium">Email</p>
+                            <a href="mailto:riskberry@gmail.com" class="text-gray-600 hover:text-rb-blue transition">riskberry@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-rb-cyan flex-shrink-0 mt-1"></i>
+                        <div>
+                            <p class="font-medium">Location</p>
+                            <p class="text-gray-600">Kinniya, Trincomalee, Sri Lanka</p>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="pt-4">
+                        <h4 class="font-medium mb-3">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" target="_blank" class="text-rb-blue hover:text-rb-cyan transition">
+                                <i data-lucide="instagram" class="w-7 h-7"></i>
+                            </a>
+                            <a href="#" target="_blank" class="text-rb-blue hover:text-rb-cyan transition">
+                                <i data-lucide="facebook" class="w-7 h-7"></i>
+                            </a>
+                            <a href="#" target="_blank" class="text-rb-blue hover:text-rb-cyan transition">
+                                <i data-lucide="linkedin" class="w-7 h-7"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-rb-blue mb-4">Send a Message</h3>
+                    <form id="contact-form" class="space-y-4 bg-rb-gray p-6 rounded-xl shadow-inner">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-rb-blue focus:border-rb-blue transition">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-rb-blue focus:border-rb-blue transition">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-rb-blue focus:border-rb-blue transition"></textarea>
+                        </div>
+                        <!-- BUTTON WITH GRADIENT -->
+                        <button type="submit" class="w-full px-5 py-3 text-white bg-gradient-to-r from-rb-purple to-rb-blue rounded-lg font-semibold shadow-md hover:brightness-105 transform hover:scale-[1.01] transition duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                    <!-- Form Submission Message Box (Custom Alert) -->
+                    <div id="form-message" class="mt-4 p-4 text-center rounded-lg text-sm hidden"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Footer Section -->
+    <footer class="bg-gray-900 text-white py-8 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <p class="text-sm">© 2025 RiskBerry Designs. All Rights Reserved.</p>
+            <div class="flex space-x-4">
+                <a href="#" target="_blank" class="text-gray-400 hover:text-rb-cyan transition">
+                    <i data-lucide="instagram" class="w-6 h-6"></i>
+                </a>
+                <a href="#" target="_blank" class="text-gray-400 hover:text-rb-cyan transition">
+                    <i data-lucide="facebook" class="w-6 h-6"></i>
+                </a>
+                <a href="#" target="_blank" class="text-gray-400 hover:text-rb-cyan transition">
+                    <i data-lucide="linkedin" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mockup carousel script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('mockup-carousel');
+            if (!container) return;
+            const slides = Array.from(container.querySelectorAll('.carousel-slide'));
+            if (!slides.length) return;
+
+            const dotsContainer = document.getElementById('carousel-dots');
+            let current = 0;
+            let intervalId = null;
+
+            // Create dots
+            slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'w-3 h-3 rounded-full bg-white/60 hover:bg-white';
+                dot.setAttribute('aria-label', 'Go to slide ' + (i+1));
+                dot.addEventListener('click', () => { goTo(i); restart(); });
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = Array.from(dotsContainer.children);
+
+            function show(i) {
+                slides.forEach((slide, idx) => {
+                    const isActive = idx === i;
+                    if (isActive) {
+                        slide.classList.remove('opacity-0');
+                        slide.classList.add('opacity-100');
+                        slide.style.zIndex = '2';
+                        if (slide.tagName.toLowerCase() === 'video') {
+                            // Ensure video is ready to play
+                            if (slide.readyState >= 2) {
+                                slide.currentTime = 0;
+                                slide.play().catch(error => {
+                                    console.error('Video playback error:', error);
+                                });
+                            } else {
+                                slide.addEventListener('loadeddata', () => {
+                                    slide.play().catch(error => {
+                                        console.error('Video playback error:', error);
+                                    });
+                                }, { once: true });
+                            }
+                        }
+                    } else {
+                        slide.classList.remove('opacity-100');
+                        slide.classList.add('opacity-0');
+                        slide.style.zIndex = '1';
+                        if (slide.tagName.toLowerCase() === 'video') {
+                            slide.pause();
+                            slide.currentTime = 0;
+                        }
+                    }
+                });
+                
+                dots.forEach((dot, idx) => {
+                    dot.style.opacity = idx === i ? '1' : '0.6';
+                });
+                
+                current = i;
+            }
+
+            function next() {
+                const nextIndex = (current + 1) % slides.length;
+                show(nextIndex);
+            }
+
+            function prev() {
+                const prevIndex = (current - 1 + slides.length) % slides.length;
+                show(prevIndex);
+            }
+
+            function goTo(i) {
+                show(i % slides.length);
+            }
+
+            function start() {
+                if (intervalId) clearInterval(intervalId);
+                intervalId = setInterval(next, 4500);
+            }
+
+            function stop() {
+                if (intervalId) {
+                    clearInterval(intervalId);
+                    intervalId = null;
+                }
+            }
+
+            function restart() {
+                stop();
+                start();
+            }
+
+            // Wire up control buttons
+            const nextBtn = document.getElementById('carousel-next');
+            const prevBtn = document.getElementById('carousel-prev');
+            nextBtn?.addEventListener('click', () => { next(); restart(); });
+            prevBtn?.addEventListener('click', () => { prev(); restart(); });
+
+            // Pause on hover
+            container.addEventListener('mouseenter', stop);
+            container.addEventListener('mouseleave', start);
+
+            // Initialize
+            show(0);
+            start();
+        });
+    </script>
+
+    <!-- JavaScript for Icon Replacement, Animation, API Calls, and Form Handling -->
+    <script>
+
+        
+        // Helper to convert base64 to ArrayBuffer (for audio data)
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Helper to convert PCM data to WAV Blob (required for playback)
+        function pcmToWav(pcmData, sampleRate) {
+            const numChannels = 1;
+            const bitDepth = 16;
+            const buffer = new ArrayBuffer(44 + pcmData.byteLength);
+            const view = new DataView(buffer);
+
+            // RIFF chunk descriptor
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcmData.byteLength, true);
+            writeString(view, 8, 'WAVE');
+
+            // FMT sub-chunk
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true); // Sub-chunk size
+            view.setUint16(20, 1, true); // PCM format (1)
+            view.setUint16(22, numChannels, true); // Number of channels
+            view.setUint32(24, sampleRate, true); // Sample rate
+            view.setUint32(28, sampleRate * numChannels * (bitDepth / 8), true); // Byte rate
+            view.setUint16(32, numChannels * (bitDepth / 8), true); // Block align
+            view.setUint16(34, bitDepth, true); // Bit depth
+
+            // Data sub-chunk
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcmData.byteLength, true);
+
+            // Write PCM data
+            let offset = 44;
+            const pcmView = new Int16Array(pcmData.buffer);
+            for (let i = 0; i < pcmView.length; i++) {
+                view.setInt16(offset, pcmView[i], true);
+                offset += 2;
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+
+            function writeString(view, offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+        }
+
+
+
+
+        // --- GEMINI API 2: Text-to-Speech (TTS) for Bio ---
+        const listenBioBtn = document.getElementById('listen-bio-btn');
+        const bioAudio = document.getElementById('bio-audio');
+        const ttsLoadingMessage = document.getElementById('tts-loading-message');
+        const designerBioText = document.getElementById('designer-bio-text').textContent.trim();
+
+        async function generateAudioForBio() {
+            listenBioBtn.disabled = true;
+            ttsLoadingMessage.classList.remove('hidden');
+            bioAudio.classList.add('hidden');
+            bioAudio.pause();
+            bioAudio.src = ''; // Clear previous audio
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: designerBioText }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Kore" } // Using a firm, professional voice
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            try {
+                let response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/L16")) {
+                    // Extract sample rate from mimeType (e.g., audio/L16;rate=24000)
+                    const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 24000;
+                    
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    // API returns signed PCM16 audio data.
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    
+                    bioAudio.src = URL.createObjectURL(wavBlob);
+                    bioAudio.classList.remove('hidden');
+                    bioAudio.play();
+                } else {
+                    console.error("TTS API Error: Invalid audio data received.", result);
+                    // Using console instead of alert as per instructions
+                    console.log("Could not generate audio. Please check the console for details.");
+                }
+
+            } catch (error) {
+                console.error("TTS Fetch Error:", error);
+            } finally {
+                ttsLoadingMessage.classList.add('hidden');
+                listenBioBtn.disabled = false;
+            }
+        }
+
+        listenBioBtn.addEventListener('click', generateAudioForBio);
+
+        // --- General App Logic ---
+
+        // 1. Replace Lucide icon tags with SVG
+        lucide.createIcons();
+
+        // 2. Scroll Reveal Animation Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Stop observing once it's active
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            document.querySelectorAll('.reveal').forEach(element => {
+                observer.observe(element);
+            });
+
+            // 5. Mobile Menu Toggle Logic
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuButton.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('open');
+                menuIcon.classList.toggle('hidden', isOpen);
+                closeIcon.classList.toggle('hidden', !isOpen);
+            });
+
+            // Close menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            });
+
+        });
+
+        // 3. Contact Form Submission Handler (Custom Alert/Message Box)
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Stop default form submission
+
+            // Simple validation and success message simulation
+            const name = document.getElementById('name').value;
+
+            formMessage.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+            formMessage.classList.add('bg-green-100', 'text-green-700');
+            formMessage.innerHTML = `Thank you, <span class="font-bold">${name}</span>! Your message has been received. We will get back to you soon.`;
+            formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Clear form (optional)
+            contactForm.reset();
+
+            // Hide the message after a few seconds
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+
+        // 4. Update Placeholders with user-provided content (Bonus Tip)
+        const updatePlaceholders = () => {
+            // Check if the user has provided the Google Form link
+            const googleFormLink = 'https://docs.google.com/forms/d/e/1FAIpQLSfv-XkIF83Yd5Un8mg-Nx-mY43w_IOq4vsmDbQ8V6I1cd4YcA/viewform?usp=dialog';
+            const qrCodeImage = 'assets/maga offer form qr.png';
+
+            // Update the Mega Offer button link
+            const joinNowButton = document.getElementById('join-now-button');
+            if (joinNowButton) {
+                joinNowButton.href = googleFormLink;
+            }
+
+            // Update the QR Code image source
+            const qrImage = document.getElementById('qr-code-image');
+            if (qrImage) {
+                qrImage.src = qrCodeImage;
+            }
+        };
+
+        // Run placeholder update
+        updatePlaceholders();
+
+        // Testimonials carousel logic
+        const testimonialCards = Array.from(document.querySelectorAll('[data-testimonial]'));
+        const testimonialDots = Array.from(document.querySelectorAll('[data-testimonial-dot]'));
+        let testimonialIndex = 0;
+        let testimonialTimer = null;
+
+        function setTestimonial(index) {
+            testimonialCards.forEach((card, idx) => {
+                card.classList.toggle('active', idx === index);
+            });
+            testimonialDots.forEach((dot, idx) => {
+                dot.style.opacity = idx === index ? '1' : '0.5';
+            });
+            testimonialIndex = index;
+        }
+
+        function nextTestimonial() {
+            const nextIndex = (testimonialIndex + 1) % testimonialCards.length;
+            setTestimonial(nextIndex);
+        }
+
+        function startTestimonials() {
+            if (testimonialTimer) clearInterval(testimonialTimer);
+            testimonialTimer = setInterval(nextTestimonial, 6000);
+        }
+
+        if (testimonialCards.length) {
+            setTestimonial(0);
+            startTestimonials();
+            testimonialDots.forEach((dot, idx) => {
+                dot.addEventListener('click', () => {
+                    setTestimonial(idx);
+                    startTestimonials();
+                });
+            });
+        }
+
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('[data-faq]');
+        faqItems.forEach(item => {
+            const toggle = item.querySelector('[data-faq-toggle]');
+            const content = item.querySelector('.faq-content');
+            if (!toggle || !content) return;
+
+            toggle.addEventListener('click', () => {
+                const isOpen = item.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                content.classList.toggle('hidden', !isOpen);
+            });
+        });
+
+    </script>
+    <!-- Mockup carousel script: simple autoplay with controls and smooth transition -->
+    <script>
+        (function () {
+            function initCarousel() {
+                const container = document.getElementById('mockup-carousel');
+                if (!container) return;
+                const slides = Array.from(container.querySelectorAll('.carousel-slide'));
+                if (!slides.length) return;
+
+                const dotsContainer = document.getElementById('carousel-dots');
+                let current = 0;
+                let intervalId = null;
+
+                // create dots
+                slides.forEach((_, i) => {
+                    const dot = document.createElement('button');
+                    dot.className = 'w-3 h-3 rounded-full bg-white/60 hover:bg-white';
+                    dot.setAttribute('aria-label', 'Go to slide ' + (i+1));
+                    dot.addEventListener('click', () => { goTo(i); restart(); });
+                    dotsContainer.appendChild(dot);
+                });
+
+                const dots = Array.from(dotsContainer.children);
+
+                function show(i) {
+                    slides.forEach((s, idx) => {
+                        if (idx === i) {
+                            s.classList.remove('opacity-0');
+                            s.classList.add('opacity-100');
+                            s.style.zIndex = 2;
+                        } else {
+                            s.classList.remove('opacity-100');
+                            s.classList.add('opacity-0');
+                            s.style.zIndex = 1;
+                        }
+                    });
+                    dots.forEach((d, idx) => d.style.opacity = idx === i ? '1' : '0.6');
+                    current = i;
+                }
+
+                function next() { show((current + 1) % slides.length); }
+                function prev() { show((current - 1 + slides.length) % slides.length); }
+                function goTo(i) { show(i % slides.length); }
+
+                function start() {
+                    if (intervalId) clearInterval(intervalId);
+                    intervalId = setInterval(next, 4000);
+                }
+                function stop() { if (intervalId) { clearInterval(intervalId); intervalId = null; } }
+                function restart() { stop(); start(); }
+
+                // Wire buttons
+                const nextBtn = document.getElementById('carousel-next');
+                const prevBtn = document.getElementById('carousel-prev');
+                nextBtn && nextBtn.addEventListener('click', () => { next(); restart(); });
+                prevBtn && prevBtn.addEventListener('click', () => { prev(); restart(); });
+
+                // Pause on hover
+                container.addEventListener('mouseenter', stop);
+                container.addEventListener('mouseleave', start);
+
+                // Initialize
+                show(0);
+                start();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCarousel);
+            } else {
+                initCarousel();
+            }
+        })();
+    </script>
+</body>
+</html>

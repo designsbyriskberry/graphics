@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Portfolio - RiskBerry Designs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, rgba(7,185,206,0.12), transparent 45%),
+                        radial-gradient(circle at 90% 0%, rgba(125,42,231,0.18), transparent 55%),
+                        #f7f9fc;
+        }
+
+        .text-rb-blue { color: #3969E7; }
+        .text-rb-cyan { color: #07B9CE; }
+        .text-rb-purple { color: #7D2AE7; }
+        .border-rb-blue { border-color: #3969E7; }
+        .hover\:text-rb-blue:hover { color: #3969E7; }
+        .hover\:text-rb-cyan:hover { color: #07B9CE; }
+        .bg-gradient-to-r.from-rb-purple.to-rb-blue {
+            background-image: linear-gradient(to right, #7D2AE7, #3969E7);
+        }
+
+        .gallery-section {
+            position: relative;
+            padding: 3.5rem 2rem;
+            border-radius: 2.25rem;
+            background: rgba(255,255,255,0.92);
+            border: 1px solid rgba(15,23,42,0.08);
+            box-shadow: 0 35px 90px -60px rgba(15,23,42,0.8);
+            overflow: hidden;
+        }
+        .gallery-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(7,185,206,0.08), rgba(125,42,231,0.08));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-section:hover::before { opacity: 1; }
+
+        .section-heading {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0f172a;
+            background: rgba(7,185,206,0.15);
+            border: 1px solid rgba(7,185,206,0.35);
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 1.75rem;
+            background: rgba(248,250,255,0.95);
+            border: 1px solid rgba(148,163,184,0.45);
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            isolation: isolate;
+        }
+        .portfolio-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(7,185,206,0.15), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: 1;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: 0 35px 80px -45px rgba(15,23,42,0.65);
+            border-color: rgba(57,105,231,0.4);
+        }
+        .portfolio-item:hover::after { opacity: 1; }
+
+        .portfolio-item a {
+            display: block;
+            position: relative;
+            border-radius: inherit;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .portfolio-item img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+            transition: transform 0.45s ease, filter 0.45s ease;
+        }
+        .portfolio-item img.object-contain {
+            object-fit: contain;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.95), rgba(241,245,255,0.9));
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.06);
+            filter: saturate(1.02) contrast(1.03);
+        }
+
+        .portfolio-item p {
+            position: absolute;
+            left: 1.25rem;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            margin: 0;
+            padding: 0.65rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            color: #0f172a;
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 15px 35px -22px rgba(15,23,42,0.8);
+            z-index: 2;
+        }
+
+        @media (max-width: 640px) {
+            .gallery-section {
+                padding: 2rem 1.25rem;
+                border-radius: 1.5rem;
+            }
+            .portfolio-item p {
+                left: 0.8rem;
+                right: 0.8rem;
+                bottom: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-800">
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="intext.html" class="flex items-center space-x-2 text-2xl font-extrabold tracking-tight text-rb-blue">
+                <img src="assets/logo.png" alt="RiskBerry Designs Logo" class="h-8 w-8 rounded-full object-cover">
+                <span>RiskBerry Designs</span>
+            </a>
+            <nav class="hidden lg:flex space-x-6">
+                <a href="intext.html" class="text-gray-600 hover:text-rb-blue font-medium transition duration-150">Home</a>
+                <a href="intext.html" class="text-gray-600 hover:text-rb-blue font-medium transition duration-150">About</a>
+                <a href="index.html#services" class="text-gray-600 hover:text-rb-blue font-medium transition duration-150">Services</a>
+                <a href="logo.html" class="text-rb-blue font-bold transition duration-150">Portfolio</a> 
+                <a href="index.html#offer" class="text-rb-purple hover:text-rb-cyan font-bold transition duration-150">Mega Offer</a>
+                <a href="index.html#contact" class="text-gray-600 hover:text-rb-blue font-medium transition duration-150">Contact</a>
+            </nav>
+            <div class="hidden md:flex space-x-4">
+                <a href="index.html#offer" class="px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-rb-purple to-rb-blue rounded-lg shadow-xl">Join Mega Offer</a>
+                <a href="index.html#contact" class="px-5 py-2 text-sm font-semibold text-rb-blue border-2 border-rb-blue rounded-lg">Contact Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="section-heading mx-auto">Case Library</span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-center mt-6 bg-gradient-to-r from-rb-cyan via-rb-blue to-rb-purple text-transparent bg-clip-text">
+                Design Portfolio
+            </h1>
+            <p class="text-gray-600 text-center mt-6 max-w-2xl mx-auto">
+                Swipe through real deliverables we build for founders, educators, and event curators. Every tile links to the full-resolution asset.
+            </p>
+        </div>
+
+        <section class="mb-20 gallery-section">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div>
+                    <span class="section-heading">Logos & Systems</span>
+                    <h2 class="text-3xl font-bold mt-4 text-rb-blue">Logo & Brand Identity</h2>
+                </div>
+                <p class="text-gray-500 max-w-2xl">
+                    Wordmarks, icon marks, and scalable systems designed for founders, events, and boutique products.
+                </p>
+            </div>
+            <div class="gallery-grid">
+                
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <!-- Use local SVG for crisp logo rendering -->
+                    <img src="assets/logo/Logo & Brand Identity/1.svg" alt="Brand Identity - Logo 1" class="w-full h-48 sm:h-56 md:h-64 object-contain p-4 bg-white" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 1</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/2.svg" alt="Logo Design 2" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 2</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/3.svg" alt="Logo Design 3" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 3</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/4.svg" alt="Logo Design 4" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 4</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/5.svg" alt="Logo Design 5" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 5</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/6.svg" alt="Logo Design 6" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 6</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/7.svg" alt="Logo Design 7" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 7</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/8.svg" alt="Logo Design 8" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 8</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/9.svg" alt="Logo Design 9" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 9</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/10.svg" alt="Logo Design 10" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 10</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/11.svg" alt="Logo Design 11" class="w-full h-auto object-cover aspect-square" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 11</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/logo/Logo & Brand Identity/12.svg" alt="Logo Design 12" class="w-full h-auto object-cover aspect-square" onerror="this.src='https://placehold.co/600x600/3969E7/ffffff?text=Logo+12'" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Brand Identity 12</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="mb-20 gallery-section">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div>
+                    <span class="section-heading">Campaign Drops</span>
+                    <h2 class="text-3xl font-bold mt-4 text-rb-cyan">Posters & Social Media</h2>
+                </div>
+                <p class="text-gray-500 max-w-2xl">
+                    High-converting reels covers, carousel slides, and promo posters optimized for Instagram, Facebook, and print.
+                </p>
+            </div>
+            <div class="gallery-grid">
+                
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251106-WA0044.jpg" alt="Social Media Design 1" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 1</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0096.jpg" alt="Social Media Design 2" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 2</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0097.jpg" alt="Social Media Design 3" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 3</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0098.jpg" alt="Social Media Design 4" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 4</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0099.jpg" alt="Social Media Design 5" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 5</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0100.jpg" alt="Social Media Design 6" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 6</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0108.jpg" alt="Social Media Design 7" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 7</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0101.jpg" alt="Social Media Design 8" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 8</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0102.jpg" alt="Social Media Design 9" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 9</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0103.jpg" alt="Social Media Design 10" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 10</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0104.jpg" alt="Social Media Design 11" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 11</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/social meida ad/img/IMG-20251109-WA0105.jpg" alt="Social Media Design 12" class="w-full h-[420px] sm:h-[520px] md:h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Social Campaign 12</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-20 gallery-section">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div>
+                    <span class="section-heading">Pitch Ready</span>
+                    <h2 class="text-3xl font-bold mt-4 text-rb-purple">Presentations & Documents</h2>
+                </div>
+                <p class="text-gray-500 max-w-2xl">
+                    Investor decks, lesson slides, and internal reports that stay editable within Canva for fast updates.
+                </p>
+            </div>
+            <div class="gallery-grid">
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/1.svg" alt="Presentation Design 1" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation 1</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/2.svg" alt="Presentation Design 2" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation 2</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/3.svg" alt="Presentation Design 3" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation 3</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/4.svg" alt="Presentation Design 4" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation 4</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/5.svg" alt="Presentation Design 5" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation 5</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/6.svg" alt="Presentation Design 6" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation 6</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/7.svg" alt="Presentation Design 7" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation 7</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/8.svg" alt="Presentation Design 8" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation 8</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/9.svg" alt="Presentation Design 9" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation 9</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Presentations & Documents/10.svg" alt="Presentation Design 10" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Presentation 10</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-20 gallery-section">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div>
+                    <span class="section-heading">Celebration Suites</span>
+                    <h2 class="text-3xl font-bold mt-4 text-rb-blue">Event Invitations</h2>
+                </div>
+                <p class="text-gray-500 max-w-2xl">
+                    Wedding, corporate, and cultural invitation suites with motion-ready alternates for WhatsApp drops.
+                </p>
+            </div>
+            <div class="gallery-grid">
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Event Invitation/1.svg" alt="Event Invitation 1" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Event Invitation 1</p>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Event Invitation/2.svg" alt="Event Invitation 2" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Event Invitation 2</p>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Event Invitation/3.svg" alt="Event Invitation 3" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Event Invitation 3</p>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Event Invitation/4.svg" alt="Event Invitation 4" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Event Invitation 4</p>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Event Invitation/5.svg" alt="Event Invitation 5" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Event Invitation 5</p>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Event Invitation/6.svg" alt="Event Invitation 6" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Event Invitation 6</p>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Event Invitation/7.svg" alt="Event Invitation 7" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Event Invitation 7</p>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Event Invitation/8.svg" alt="Event Invitation 8" class="w-full h-[520px] sm:h-[640px] md:h-[720px] lg:h-[820px] object-contain" loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Event Invitation 8</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-20 gallery-section">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div>
+                    <span class="section-heading">Knowledge Grids</span>
+                    <h2 class="text-3xl font-bold mt-4 text-rb-cyan">Data Infographics & Reports</h2>
+                </div>
+                <p class="text-gray-500 max-w-2xl">
+                    Analytics dashboards, syllabus infographics, and policy explainers with layered data storytelling.
+                </p>
+            </div>
+            <div class="gallery-grid max-w-7xl mx-auto">
+                
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/1.svg" alt="Infographic Design 1" 
+                        class="w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] object-contain" 
+                        loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Infographic 1</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/2.svg" alt="Infographic Design 2" 
+                        class="w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] object-contain" 
+                        loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Infographic 2</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/3.svg" alt="Infographic Design 3" 
+                        class="w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] object-contain" 
+                        loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Infographic 3</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/4.svg" alt="Infographic Design 4" 
+                        class="w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] object-contain" 
+                        loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Infographic 4</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/5.svg" alt="Infographic Design 5" 
+                        class="w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] object-contain" 
+                        loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Infographic 5</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/6.svg" alt="Infographic Design 6" 
+                        class="w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] object-contain" 
+                        loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Infographic 6</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/7.svg" alt="Infographic Design 7" 
+                        class="w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] object-contain" 
+                        loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Infographic 7</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/8.svg" alt="Infographic Design 8" 
+                        class="w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] object-contain" 
+                        loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Infographic 8</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/9.svg" alt="Infographic Design 9" 
+                        class="w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] object-contain" 
+                        loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Infographic 9</p>
+                </div>
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white reveal">
+                    <img src="assets/Data Infographics & Reports/10.svg" alt="Infographic Design 10" 
+                        class="w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] object-contain" 
+                        loading="lazy" />
+                    <p class="p-3 text-sm text-center font-medium bg-gray-50">Infographic 10</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <div class="text-center mt-16">
+            <a href="index.html" class="inline-flex items-center px-6 py-3 bg-rb-blue text-white rounded-lg font-semibold">
+                <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                Back to Home
+            </a>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-sm">© 2025 RiskBerry Designs. All Rights Reserved.</p>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="https://www.instagram.com/riskberrydesigns" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-rb-cyan"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                <a href="https://www.facebook.com/riskberrydesigns" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-rb-cyan"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                <a href="https://www.linkedin.com/company/riskberrydesigns" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-rb-cyan"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        
+        // Scroll reveal logic (if you want to add it)
+        // This simple version just fades things in on load.
+        // For a true "reveal on scroll," you'd need an IntersectionObserver.
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach((el, index) => {
+                // Add a slight staggered delay
+                el.style.transition = 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out';
+                el.style.transitionDelay = `${(index % 4) * 100}ms`;
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                
+                // Trigger the animation
+                setTimeout(() => {
+                    el.style.opacity = 1;
+                    el.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+
+    <!-- animejs events import - placed after other scripts so page is initialized -->
+    <script type="module">
+        (async () => {
+            try {
+                // Try bare package import (works when using a bundler or modern dev server)
+                let mod = null;
+                try { mod = await import('animejs'); } catch (_) { mod = null; }
+
+                // If that fails, try an ESM CDN fallback
+                if (!mod) {
+                    try { mod = await import('https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.es.js'); } catch (_) { mod = null; }
+                }
+
+                const events = mod?.events ?? mod?.default?.events;
+                if (!events || typeof events.onScroll !== 'function') {
+                    console.warn('animejs.events.onScroll not available in imported module. Skipping scroll observer setup.');
+                    return;
+                }
+
+                // Initialize scroll observer
+                const scrollObserver = events.onScroll();
+
+                // Helpful default: link reveal-able elements so animejs can manage their scroll behavior
+                if (scrollObserver && typeof scrollObserver.link === 'function') {
+                    try { scrollObserver.link('.reveal'); } catch (err) { console.warn('scrollObserver.link(.reveal) failed:', err); }
+                }
+
+                // Expose to window for debugging and manual control
+                window.scrollObserver = scrollObserver;
+
+                // Call refresh initially (if available) and on resize to keep measurements accurate
+                if (scrollObserver && typeof scrollObserver.refresh === 'function') {
+                    try { scrollObserver.refresh(); } catch (err) { console.warn('scrollObserver.refresh() failed:', err); }
+                    window.addEventListener('resize', () => {
+                        try { scrollObserver.refresh(); } catch (err) { /* ignore */ }
+                    });
+                }
+
+                // Provide a safe revert example (not invoked automatically) — available for dev console
+                if (scrollObserver && typeof scrollObserver.revert === 'function') {
+                    // Leave it available as window.scrollObserver.revert();
+                }
+
+                console.log('animejs scrollObserver initialized:', scrollObserver);
+            } catch (err) {
+                console.error('animejs scrollObserver init error:', err);
+            }
+        })();
+    </script>
+
+    <script>
+        // Make each portfolio card clickable: wrap inner contents with an anchor to the image src
+        (function linkPortfolioItems() {
+            try {
+                const items = document.querySelectorAll('.portfolio-item');
+                items.forEach(item => {
+                    // skip if already contains an anchor
+                    if (item.querySelector('a')) return;
+                    const img = item.querySelector('img');
+                    if (!img) return;
+                    const src = img.getAttribute('src');
+                    if (!src) return;
+
+                    const a = document.createElement('a');
+                    a.href = src;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.className = 'block';
+
+                    // Move all children of the item into the anchor
+                    while (item.firstChild) {
+                        a.appendChild(item.firstChild);
+                    }
+                    // Append anchor back into the item
+                    item.appendChild(a);
+                });
+            } catch (err) {
+                console.warn('linkPortfolioItems error:', err);
+            }
+        })();
+    </script>
+
+</body>
+</html>
